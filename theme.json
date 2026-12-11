@@ -1,0 +1,24 @@
+
+{
+  "name": "Ecommerce Analytics - Professional Blue",
+  "dataColors": [
+    "#2563EB",
+    "#0F766E",
+    "#F59E0B",
+    "#DC2626",
+    "#7C3AED",
+    "#0891B2",
+    "#16A34A",
+    "#EA580C"
+  ],
+  "background": "#F4F7FB",
+  "foreground": "#172B4D",
+  "tableAccent": "#2563EB",
+  "good": "#16A34A",
+  "neutral": "#F59E0B",
+  "bad": "#DC2626",
+  "maximum": "#1D4ED8",
+  "center": "#93C5FD",
+  "minimum": "#DBEAFE",
+  "null": "#E5E7EB"
+}

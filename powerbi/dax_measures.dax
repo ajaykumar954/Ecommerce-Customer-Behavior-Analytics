@@ -1,0 +1,85 @@
+// ============================================================================
+// E-Commerce Customer Behavior Analytics — Power BI DAX Measures
+// Import these measures into a dedicated "_Measures" table in Power BI Desktop.
+// ============================================================================
+
+// --- Core Revenue & Order KPIs ---
+Total Revenue =
+SUM(cleaned_transactions[TotalAmount])
+
+Total Orders =
+DISTINCTCOUNT(cleaned_transactions[Invoice])
+
+Total Customers =
+DISTINCTCOUNT(cleaned_transactions[CustomerID])
+
+Total Units Sold =
+SUM(cleaned_transactions[Quantity])
+
+Average Order Value (AOV) =
+DIVIDE([Total Revenue], [Total Orders], 0)
+
+Revenue per Customer =
+DIVIDE([Total Revenue], [Total Customers], 0)
+
+Orders per Customer =
+DIVIDE([Total Orders], [Total Customers], 0)
+
+// --- Time Intelligence & Growth ---
+Previous Month Revenue =
+CALCULATE(
+    [Total Revenue],
+    DATEADD('Date'[Date], -1, MONTH)
+)
+
+MoM Revenue Growth % =
+DIVIDE(
+    [Total Revenue] - [Previous Month Revenue],
+    [Previous Month Revenue],
+    0
+)
+
+YTD Revenue =
+TOTALYTD([Total Revenue], 'Date'[Date])
+
+// --- RFM & Segmentation KPIs ---
+Average Recency (Days) =
+AVERAGE(customer_rfm[Recency])
+
+Average Frequency (Orders) =
+AVERAGE(customer_rfm[Frequency])
+
+Average Monetary Value =
+AVERAGE(customer_rfm[Monetary])
+
+Champion Customers =
+CALCULATE(
+    DISTINCTCOUNT(customer_segments[CustomerID]),
+    customer_segments[RFM_Segment] = "Champions"
+)
+
+Champion Revenue Share % =
+DIVIDE(
+    CALCULATE(
+        [Total Revenue],
+        customer_segments[RFM_Segment] = "Champions"
+    ),
+    [Total Revenue],
+    0
+)
+
+At-Risk Customers =
+CALCULATE(
+    DISTINCTCOUNT(customer_segments[CustomerID]),
+    customer_segments[RFM_Segment] IN { "At Risk", "Hibernating", "About to Sleep" }
+)
+
+// --- Retention & Repeat Purchase ---
+Repeat Customers =
+CALCULATE(
+    DISTINCTCOUNT(customer_rfm[CustomerID]),
+    customer_rfm[Frequency] > 1
+)
+
+Repeat Purchase Rate % =
+DIVIDE([Repeat Customers], [Total Customers], 0)
